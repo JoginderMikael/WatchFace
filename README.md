@@ -1,74 +1,49 @@
-# Mechanical Face - Premium Hybrid Watch Face
+# Mechanical Face
 
-A premium luxury smartwatch face featuring continuous sweep mechanics, digital time & date readout, animated weather indicators, and high-fidelity customization dashboard.
+Mechanical Face is a browser-based hybrid watch face with a detailed local weather dashboard. It is a static website: there is no build step or package installation.
 
-## Features
+## Pages
 
-- **Mechanical Sweep Movement**: Smooth continuous sweep second hand and animated mechanical components
-- **Hybrid Display**: Premium analog watch face with digital time and date readout
-- **Weather Integration**: Local current temperature from [Open-Meteo](https://open-meteo.com/) plus sun/moon sub-dial (moon 6pm–6am, sun otherwise). The free API requires attribution and is intended for non-commercial use.
-- **Customizable Themes**: Multiple accent color themes for personalization
-- **Interactive Controls**: Compact dropdown menu for quick access to settings
-- **Responsive Design**: Fullscreen-optimized layout that adapts to any device
-- **Progressive Web App**: Installable as a PWA with offline support via service worker
-- **High-Fidelity Animations**: Smooth, professional-quality watch hand and pointer geometry
+- `index.html` — animated analog watch with a sweeping second hand, digital time and date, local temperature, and a settings menu.
+- `weather.html` — current conditions, a 24-hour forecast, a 7-day forecast, and additional weather measurements.
 
-## Getting Started
+## Run locally
 
-### Prerequisites
+Serve the project directory from a local web server, then open `index.html` (or `weather.html`) in a modern browser. For example, with Python installed:
 
-- Modern web browser with support for:
-  - CSS Grid & Flexbox
-  - CSS animations
-  - JavaScript ES6+
-  - Service Workers (for PWA functionality)
+```sh
+python -m http.server 8000
+```
 
-### Installation
+Then visit `http://localhost:8000`. A local server is needed for service worker/PWA support, and browsers generally require a secure context such as `localhost` to provide geolocation. Opening the HTML files directly with `file://` may prevent these features from working.
 
-1. Clone or download this repository
-2. Open `index.html` in your web browser
-3. (Optional) Install as a PWA by using your browser's "Install" option
+## Watch face controls
 
-### Development
+Open the gear menu to access the settings:
 
-The project consists of:
-- `index.html` - Main application structure
-- `index.css` - Styles for watch face, controls, and themes
-- `index.js` - Application logic and interactivity
-- `sw.js` - Service worker for offline support
-- `manifest.json` - PWA manifest configuration
+- Choose one of four accent themes: Rose Gold, Cyan Neon, Emerald, or Sunset.
+- Switch between the mechanical face and a full-screen digital clock.
+- On the mechanical face, toggle lume and synthesized tick-tock audio.
+- On the digital face, choose 12-hour or 24-hour time.
+- Open the detailed weather page from the menu.
 
-## Usage
+The clock uses the device's local time. The watch face requests location access to show the local temperature and refreshes it every 15 minutes. The weather page requests location access when opened and refreshes its forecast every 30 minutes; use its Refresh button to fetch it sooner. Both pages use the Open-Meteo forecast API. If location access is unavailable or declined, weather data is not shown.
 
-### Viewing the Watch Face
+## Project files
 
-Simply open the application to see the mechanical watch face in fullscreen mode.
+- `index.html`, `index.css`, `index.js` — watch face markup, styling, and behavior.
+- `weather.html`, `weather.css`, `weather.js` — weather dashboard markup, styling, and behavior.
+- `manifest.json`, `sw.js` — installable web app metadata and service worker for caching same-origin app files for offline loading.
+- `icon.svg` — app icon referenced by the project.
+- `digital-7.ttf` — digital display typeface.
+- `LICENSE` — project license.
 
-### Customization
+The project has no framework, package manager, or compilation step; edit the static files and serve the directory to preview changes.
 
-Click on the watch face to reveal the controls dropdown menu, which includes:
-- **Accent Theme**: Change the watch face color theme
-- **Interactive Controls**: Toggle various interactive features
+## Weather data
 
-### Supported Themes
-
-The application supports multiple accent color themes via the `theme-` class system in the CSS.
-
-## Browser Support
-
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
-- Mobile browsers supporting PWA standards
+Forecast data is provided by [Open-Meteo](https://open-meteo.com/). The browser contacts its public forecast endpoint directly. Weather features require an internet connection and browser location permission.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Author
-
-Created with attention to premium design and smooth mechanical interaction.
-
----
-
-**Note**: This watch face is designed for optimal viewing on square smartwatch displays but adapts gracefully to any screen size.
+See [LICENSE](LICENSE).
